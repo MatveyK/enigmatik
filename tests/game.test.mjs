@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { statSync } from "node:fs";
 import { stories } from "../assets/js/data.mjs";
 import { acceptsPassword, normalizeBaseUrl, resolvePage, stationUrl } from "../assets/js/engine.mjs";
 
@@ -22,13 +23,24 @@ test("six cards keep their print order, titles and QR destinations", () => {
   }
 });
 
-test("the five draft pages use TEST and the existing conversation retains its lock and messages", () => {
+test("the mail, voice message and conversation cards reveal their evidence with their respective passwords", () => {
   for (const story of stories) {
     const conversation = story.id === "conversation-justine";
     assert.equal(acceptsPassword(story, "Justine12"), conversation);
     assert.equal(acceptsPassword(story, "TEST"), !conversation);
     if (conversation) {
       assert.equal(story.content.find(({ type }) => type === "chat").messages.length, 9);
+    } else if (story.id === "mail-suspicieux") {
+      const [email] = story.content;
+      assert.equal(email.type, "email");
+      assert.equal(email.to, "Justine Reichenbach");
+      assert.equal(email.subject, "Einladung zu einem Gespräch");
+      assert.match(email.paragraphs.join(" "), /morgen um 10:00 Uhr/);
+    } else if (story.id === "message-audio") {
+      const [voice] = story.content;
+      assert.equal(voice.type, "audio");
+      assert.equal(voice.presentation, "voice-message");
+      assert.ok(statSync(new URL(`../${voice.src}`, import.meta.url)).size > 0);
     } else {
       assert.deepEqual(story.content, []);
     }

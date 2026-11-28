@@ -6,7 +6,6 @@ Enigmatik est un jeu d’enquête en français pour des élèves de 15 à 16 ans
 
 Depuis le dossier du projet, lancer un serveur statique avec `python3 -m http.server 8000`, puis ouvrir [l’accueil](http://localhost:8000/), [la conversation de Justine](http://localhost:8000/index.html?histoire=conversation-justine) ou [l’atelier enseignant](http://localhost:8000/enseignant.html).
 
-La conversation s’ouvre avec `Justine12`. Les cinq autres pages utilisent le mot de passe provisoire `TEST` et affichent un texte d’attente.
 
 ## Préparer les QR codes
 

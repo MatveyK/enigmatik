@@ -1,7 +1,31 @@
 // Keep these identifiers stable once the physical cards have been printed.
 export const stories = [
-  { id: "mail-suspicieux", title: "Un mail suspicieux", passwords: ["TEST"], content: [] },
-  { id: "message-audio", title: "Un message vocal", passwords: ["TEST"], content: [] },
+  {
+    id: "mail-suspicieux", title: "Un mail suspicieux", passwords: ["TEST"],
+    content: [
+      {
+        type: "email",
+        from: "Geschäftsführer – Kosm-Ethik",
+        to: "Justine Reichenbach",
+        subject: "Einladung zu einem Gespräch",
+        paragraphs: [
+          "Sehr geehrte Frau Reichenbach,",
+          "ich möchte Sie bitten, morgen um 10:00 Uhr in mein Büro zu kommen.",
+          "Ihr Artikel über unsere neue Anti-Aging-Creme hat für grosse Probleme gesorgt. Sie haben veröffentlicht, dass die Creme gefährliche genetische Mutationen verursachen kann. Ausserdem haben Sie Ihre Tests an Mäusen erwähnt.",
+          "Ich bin mit Ihrem Vorgehen nicht einverstanden. Ihre Veröffentlichung schadet unserem Unternehmen und gefährdet unsere Gewinne. Wir müssen dringend darüber sprechen.",
+          "Bitte seien Sie pünktlich.",
+          "Mit freundlichen Grüssen",
+        ],
+        signature: ["Geschäftsführer", "Kosm-Ethik"],
+      },
+    ],
+  },
+  {
+    id: "message-audio", title: "Un message vocal", passwords: ["TEST"],
+    content: [
+      { type: "audio", presentation: "voice-message", title: "Message vocal reçu", src: "assets/audio/message-vocal-recu.m4a" },
+    ],
+  },
   {
     id: "conversation-justine",
     title: "Une conversation incriminante ?",

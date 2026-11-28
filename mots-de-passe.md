@@ -11,4 +11,4 @@ Ce registre est tenu à la main. Lors de toute modification, mettez à jour la l
 | 5 | Une déclaration | `declaration` | `TEST` |
 | 6 | Liste d'achats | `liste-achats` | `TEST` |
 
-`TEST` est le mot de passe provisoire des cinq pièces en préparation.
+`TEST` est le mot de passe provisoire des cartes 1, 2, 4, 5 et 6.
