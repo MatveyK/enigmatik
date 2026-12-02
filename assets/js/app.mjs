@@ -4,16 +4,19 @@ import { el, renderBlocks } from "./view.mjs";
 
 const main = document.querySelector("#main");
 
-function header(kicker, title, subtitle) {
+function header(kicker, title, subtitle, titleLang = "fr") {
   const hero = el("div", "page-heading");
-  hero.append(el("p", "eyebrow", kicker), el("h1", "", title));
+  const heading = el("h1", "", title);
+  heading.lang = titleLang;
+  hero.append(el("p", "eyebrow", kicker), heading);
   if (subtitle) hero.append(el("p", "lead", subtitle));
   main.append(hero);
+  return heading;
 }
 
 function renderStory(story) {
   main.replaceChildren();
-  header("L’enquête / Pièce à conviction", story.title);
+  const title = header("L’enquête / Pièce à conviction", story.titleDe, "", "de-CH");
   const article = el("article", "story-content paper");
   if (story.content.length) {
     article.append(renderBlocks(story.content));
@@ -21,15 +24,15 @@ function renderStory(story) {
     article.append(el("p", "", "Le contenu de cette pièce à conviction sera ajouté prochainement."));
   }
   main.append(article);
-  const title = main.querySelector("h1");
   title.tabIndex = -1;
   title.focus();
 }
 
 function renderLockedStory(story) {
-  document.title = `${story.title} — Enigmatik`;
+  document.title = `${story.titleDe} — Enigmatik`;
+  document.querySelector("title").lang = "de-CH";
   main.classList.add("story-page");
-  header("L’enquête / Accès verrouillé", story.title, "Saisissez la réponse trouvée sur votre carte pour découvrir la suite de l’enquête.");
+  header("L’enquête / Accès verrouillé", story.titleDe, "Saisissez la réponse trouvée sur votre carte pour découvrir la suite de l’enquête.", "de-CH");
   const form = el("form", "password-card paper");
   form.noValidate = true;
   const field = el("div", "input-field");
@@ -37,10 +40,11 @@ function renderLockedStory(story) {
   label.htmlFor = "story-password";
   const input = el("input");
   input.id = label.htmlFor;
-  input.type = "password";
+  input.type = "text";
   input.required = true;
   input.autocomplete = "off";
   input.autocapitalize = "none";
+  input.setAttribute("autocorrect", "off");
   input.spellcheck = false;
   input.setAttribute("aria-describedby", "story-password-help story-password-error");
   const help = el("p", "field-help", "Respectez les majuscules et les minuscules.");

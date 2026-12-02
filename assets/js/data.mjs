@@ -1,7 +1,7 @@
 // Keep these identifiers stable once the physical cards have been printed.
 export const stories = [
   {
-    id: "mail-suspicieux", title: "Un mail suspicieux", passwords: ["TEST"],
+    id: "mail-suspicieux", title: "Un mail suspicieux", titleDe: "Eine verdächtige E-Mail", passwords: ["TEST"],
     content: [
       {
         type: "email",
@@ -21,7 +21,7 @@ export const stories = [
     ],
   },
   {
-    id: "message-audio", title: "Un message vocal", passwords: ["TEST"],
+    id: "message-audio", title: "Un message vocal", titleDe: "Eine Sprachnachricht", passwords: ["TEST"],
     content: [
       { type: "audio", presentation: "voice-message", title: "Message vocal reçu", src: "assets/audio/message-vocal-recu.m4a" },
     ],
@@ -29,6 +29,7 @@ export const stories = [
   {
     id: "conversation-justine",
     title: "Une conversation incriminante ?",
+    titleDe: "Ein belastender Chat?",
     passwords: ["Justine12"],
     content: [
       { type: "text", text: "Extrait d’une conversation WhatsApp entre Justine et son copain, retrouvé sur le téléphone de Justine." },
@@ -48,10 +49,10 @@ export const stories = [
       },
     ],
   },
-  { id: "article-revelateur", title: "L'article révélateur", passwords: ["TEST"], content: [] },
-  { id: "declaration", title: "Une déclaration", passwords: ["TEST"], content: [] },
+  { id: "article-revelateur", title: "L'article révélateur", titleDe: "Der aufschlussreiche Artikel", passwords: ["TEST"], content: [] },
+  { id: "declaration", title: "Une déclaration", titleDe: "Eine Aussage", passwords: ["TEST"], content: [] },
   {
-    id: "liste-achats", title: "Liste d'achats", passwords: ["TEST"],
+    id: "liste-achats", title: "Liste d'achats", titleDe: "Einkaufsliste", passwords: ["TEST"],
     content: [
       {
         type: "receipt", merchant: "galaxus.ch", purchasedAt: "24.11.2026, 18:42 Uhr", orderNumber: "261124-0642",

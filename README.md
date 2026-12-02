@@ -16,7 +16,7 @@ Depuis le dossier du projet, lancer un serveur statique avec `python3 -m http.se
 
 ## Modifier une pièce ou ses mots de passe
 
-Les six pièces figurent dans le tableau `stories` de [data.mjs](assets/js/data.mjs), dans l’ordre d’impression. Chaque entrée contient un identifiant stable `id`, un titre `title`, les réponses acceptées `passwords` et les blocs à révéler `content`. Conserver l’identifiant et l’adresse du site après avoir imprimé les cartes.
+Les six pièces figurent dans le tableau `stories` de [data.mjs](assets/js/data.mjs), dans l’ordre d’impression. Chaque entrée contient un identifiant stable `id`, le titre français de la carte imprimée `title`, le titre allemand de la page élève `titleDe`, les réponses acceptées `passwords` et les blocs à révéler `content`. Conserver l’identifiant et l’adresse du site après avoir imprimé les cartes.
 
 - **Réponses.** Inscrire chaque variante sous forme de chaîne, par exemple `passwords: ["007", "sept"]`. La vérification respecte la casse et les zéros initiaux et ignore les espaces en début et en fin de saisie. Une liste vide garde la pièce verrouillée.
 - **Suivi.** Reporter à la main tout changement de titre ou de réponse dans le [registre des mots de passe](mots-de-passe.md). Le site utilise directement les données JavaScript.
