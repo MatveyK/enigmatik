@@ -1,5 +1,6 @@
 import { stories } from "./data.mjs";
 import { acceptsPassword, resolvePage } from "./engine.mjs";
+import { readOrRecordOutcome } from "./outcomes.mjs";
 import { el, renderBlocks } from "./view.mjs";
 
 const main = document.querySelector("#main");
@@ -15,7 +16,6 @@ function header(kicker, title, subtitle, titleLang = "fr") {
 }
 
 function renderStory(story) {
-  main.replaceChildren();
   const title = header("L’enquête / Pièce à conviction", story.titleDe, "", "de-CH");
   const article = el("article", "story-content paper");
   if (story.content.length) {
@@ -28,13 +28,12 @@ function renderStory(story) {
   title.focus();
 }
 
-function renderLockedStory(story) {
-  document.title = `${story.titleDe} — Enigmatik`;
-  document.querySelector("title").lang = "de-CH";
-  main.classList.add("story-page");
+function renderLockedStory(story, onRecorded) {
   header("L’enquête / Accès verrouillé", story.titleDe, "Saisissez la réponse trouvée sur votre carte pour découvrir la suite de l’enquête.", "de-CH");
   const form = el("form", "password-card paper");
   form.noValidate = true;
+  const warning = el("p", "notice attempt-warning", "Vous n’avez qu’un seul essai pour cette question. Vérifiez votre réponse avant de valider.");
+  warning.id = "attempt-warning";
   const field = el("div", "input-field");
   const label = el("label", "", "Votre réponse");
   label.htmlFor = "story-password";
@@ -46,7 +45,7 @@ function renderLockedStory(story) {
   input.autocapitalize = "none";
   input.setAttribute("autocorrect", "off");
   input.spellcheck = false;
-  input.setAttribute("aria-describedby", "story-password-help story-password-error");
+  input.setAttribute("aria-describedby", "attempt-warning story-password-help story-password-error");
   const help = el("p", "field-help", "Respectez les majuscules et les minuscules.");
   help.id = "story-password-help";
   field.append(label, input, help);
@@ -56,23 +55,94 @@ function renderLockedStory(story) {
   error.hidden = true;
   const submit = el("button", "submit-answer", "Vérifier ma réponse");
   submit.type = "submit";
-  form.append(field, error, submit);
+  form.append(warning, field, error, submit);
   form.addEventListener("input", () => {
     error.hidden = true;
     input.removeAttribute("aria-invalid");
   });
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (acceptsPassword(story, input.value)) {
-      renderStory(story);
+    if (submit.disabled) return;
+    if (!input.value.trim()) {
+      error.textContent = "Entrez votre réponse pour continuer.";
+      error.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
       return;
     }
-    error.textContent = input.value.trim() ? "Réponse incorrecte. Réessayez." : "Entrez votre réponse pour continuer.";
-    error.hidden = false;
-    input.setAttribute("aria-invalid", "true");
-    input.focus();
+
+    submit.disabled = true;
+    input.readOnly = true;
+    let outcome;
+    try {
+      outcome = await readOrRecordOutcome(story.id, acceptsPassword(story, input.value) ? "won" : "lost");
+    } catch {
+      error.textContent = "Impossible d’enregistrer votre réponse. Vérifiez que le stockage du site est autorisé, puis réessayez.";
+      error.hidden = false;
+      input.readOnly = false;
+      submit.disabled = false;
+      input.focus();
+      return;
+    }
+    onRecorded(outcome);
   });
   main.append(form);
+}
+
+function startStoryPage(story) {
+  document.title = `${story.titleDe} — Enigmatik`;
+  document.querySelector("title").lang = "de-CH";
+  main.classList.add("story-page");
+
+  let channel;
+  try {
+    channel = new BroadcastChannel("enigmatik-outcomes");
+  } catch {
+    // Returning to the tab still refreshes its result when messaging is unavailable.
+  }
+
+  let displayedState;
+  let refreshVersion = 0;
+  function display(state) {
+    if (state === displayedState) return;
+    displayedState = state;
+    main.replaceChildren();
+    if (state === "ready") {
+      renderLockedStory(story, outcome => {
+        ++refreshVersion;
+        display(outcome);
+        channel?.postMessage(story.id);
+      });
+    } else if (state === "won") {
+      renderStory(story);
+    } else {
+      header("L’enquête / Accès verrouillé", story.titleDe, "", "de-CH");
+      const message = el("p", "notice", state === "lost"
+        ? "Réponse incorrecte. Vous avez perdu cette question. Vous pouvez poursuivre l’enquête en faisant l’exercice d’une carte d’activité."
+        : "Impossible de consulter votre essai. Autorisez le stockage du site dans ce navigateur, puis rechargez la page.");
+      message.tabIndex = -1;
+      main.append(message);
+      message.focus();
+    }
+  }
+
+  async function refresh() {
+    const version = ++refreshVersion;
+    let state;
+    try {
+      state = await readOrRecordOutcome(story.id) ?? "ready";
+    } catch {
+      state = "unavailable";
+    }
+    if (version === refreshVersion) display(state);
+  }
+
+  channel?.addEventListener("message", event => {
+    if (event.data === story.id) refresh();
+  });
+  window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  refresh();
 }
 
 function renderWelcome(missing) {
@@ -89,5 +159,5 @@ function renderWelcome(missing) {
 }
 
 const page = resolvePage(window.location.search, stories);
-if (page.type === "story") renderLockedStory(page.item);
+if (page.type === "story") startStoryPage(page.item);
 else renderWelcome(page.type === "missing");

@@ -94,6 +94,7 @@ th { background: #eff1e9; font-weight: 600; }
 .mail-signature { margin-top: 1em; }
 .mail-signature p:first-child { font-style: italic; }
 .password-card { max-width: 480px; padding: 28px; }
+.attempt-warning { margin-bottom: 20px; }
 .password-card .submit-answer { margin-top: 22px; }
 .chat-evidence { max-width: 540px; margin: 26px auto 0; }
 .whatsapp-chat { overflow: hidden; border: 1px solid #bccbc2; border-radius: 16px; background: #efeae2; }

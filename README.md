@@ -1,6 +1,6 @@
 # Enigmatik
 
-Enigmatik est un jeu d’enquête en français pour des élèves de 15 à 16 ans. Les participants résolvent une question sur une carte papier, scannent son QR code et saisissent leur réponse pour ouvrir une pièce de l’enquête. Les six cartes sont indépendantes. Une réponse incorrecte permet de réessayer. Recharger la page verrouille à nouveau la pièce.
+Enigmatik est un jeu d’enquête en français pour des élèves de 15 à 16 ans. Les participants résolvent une question sur une carte papier, scannent son QR code et disposent d’un seul essai par question. Une réponse correcte ouvre la pièce, qui reste consultable. Une réponse incorrecte fait perdre cette question. Les élèves peuvent alors poursuivre l’enquête avec une carte d’activité. Les six questions sont indépendantes. Une saisie vide laisse l’essai disponible.
 
 ## Essayer le jeu
 
@@ -22,7 +22,7 @@ Les six pièces figurent dans le tableau `stories` de [data.mjs](assets/js/data.
 - **Suivi.** Reporter à la main tout changement de titre ou de réponse dans le [registre des mots de passe](mots-de-passe.md). Le site utilise directement les données JavaScript.
 - **Contenu.** Une liste vide affiche le texte d’attente. Pour ajouter un paragraphe, utiliser `{ type: "text", text: "…" }`. Les blocs prennent aussi en charge les conversations (`chat`), images, enregistrements audio, citations, tableaux et extraits de code. Pour un enregistrement, renseigner `type: "audio"`, `src`, `title` et `transcript` avec un chemin relatif à la racine du site.
 
-Les verrous font partie du jeu. Les réponses et les indices sont consultables dans les fichiers publics. Le site ne conserve aucune progression.
+Les verrous font partie du jeu. Les réponses et les indices sont consultables dans les fichiers publics. Le navigateur conserve dans IndexedDB le résultat de chaque tentative (question gagnée ou perdue). Les élèves retrouvent leur résultat lorsqu’ils rechargent la page ou scannent à nouveau le QR code dans le même navigateur. Pour démarrer une nouvelle partie sur un appareil partagé, effacer les données de ce site dans le navigateur.
 
 ## Publication et vérification
 
