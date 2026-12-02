@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { stories } from "../assets/js/data.mjs";
 import { acceptsPassword, normalizeBaseUrl, resolvePage, stationUrl } from "../assets/js/engine.mjs";
 
@@ -23,12 +23,16 @@ test("six cards keep their print order, titles and QR destinations", () => {
   }
 });
 
-test("the evidence cards reveal their content with their respective passwords", () => {
+test("each card accepts the answers listed in the password register", () => {
+  const register = readFileSync(new URL("../mots-de-passe.md", import.meta.url), "utf8");
+  const rows = register.split("\n").filter(line => /^\|\s*\d+\s*\|/.test(line));
+  const registeredCards = rows.map(line => Array.from(line.matchAll(/`([^`]+)`/g), match => match[1]));
+  assert.deepEqual(stories.map(({ id, passwords }) => [id, ...passwords]), registeredCards);
+});
+
+test("the evidence cards reveal their respective content", () => {
   for (const story of stories) {
-    const conversation = story.id === "conversation-justine";
-    assert.equal(acceptsPassword(story, "Justine12"), conversation);
-    assert.equal(acceptsPassword(story, "TEST"), !conversation);
-    if (conversation) {
+    if (story.id === "conversation-justine") {
       assert.equal(story.content.find(({ type }) => type === "chat").messages.length, 9);
     } else if (story.id === "mail-suspicieux") {
       const [email] = story.content;

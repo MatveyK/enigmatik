@@ -4,11 +4,9 @@ Ce registre est tenu à la main. Lors de toute modification, mettez à jour la l
 
 | Carte | Page | Identifiant du QR code | Mots de passe acceptés |
 |---|---|---|---|
-| 1 | Un mail suspicieux | `mail-suspicieux` | `TEST` |
-| 2 | Un message vocal | `message-audio` | `TEST` |
-| 3 | Une conversation incriminante ? | `conversation-justine` | `Justine12` |
-| 4 | L'article révélateur | `article-revelateur` | `TEST` |
-| 5 | Une déclaration | `declaration` | `TEST` |
-| 6 | Liste d'achats | `liste-achats` | `TEST` |
-
-`TEST` est le mot de passe provisoire des cartes 1, 2, 4, 5 et 6.
+| 1 | Eine verdächtige E-Mail | `mail-suspicieux` | `1435`, `b`, `c`  |
+| 2 | Eine Sprachnachricht | `message-audio` | `clavier`, `b`, `a` |
+| 3 | Ein belastender Chat? | `conversation-justine` | `Justine12`, `b`, `c` |
+| 4 | Der aufschlussreiche Artikel | `article-revelateur` | `ananas`, `c`, `b` |
+| 5 | Eine Aussage | `declaration` | `cle`, `b`, `a`, `c` |
+| 6 | Einkaufsliste | `liste-achats` | `cache`, `b` |
