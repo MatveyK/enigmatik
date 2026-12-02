@@ -23,7 +23,7 @@ test("six cards keep their print order, titles and QR destinations", () => {
   }
 });
 
-test("the mail, voice message and conversation cards reveal their evidence with their respective passwords", () => {
+test("the evidence cards reveal their content with their respective passwords", () => {
   for (const story of stories) {
     const conversation = story.id === "conversation-justine";
     assert.equal(acceptsPassword(story, "Justine12"), conversation);
@@ -41,6 +41,18 @@ test("the mail, voice message and conversation cards reveal their evidence with 
       assert.equal(voice.type, "audio");
       assert.equal(voice.presentation, "voice-message");
       assert.ok(statSync(new URL(`../${voice.src}`, import.meta.url)).size > 0);
+    } else if (story.id === "liste-achats") {
+      const [receipt] = story.content;
+      assert.equal(receipt.type, "receipt");
+      assert.equal(receipt.merchant, "galaxus.ch");
+      assert.deepEqual(receipt.items.map(({ name, quantity, unit, unitPriceCents }) => [name, quantity, unit, unitPriceCents]), [
+        ["Seil", 1, "Stk.", 1490],
+        ["Chloroform", 1, "Stk.", 2450],
+        ["Pizza Margherita, tiefgekühlt", 2, "Stk.", 540],
+        ["Fingerring aus Edelstahl", 1, "Stk.", 3990],
+        ["Pouletfleisch, tiefgekühlt", 25, "kg", 980],
+      ]);
+      assert.equal(receipt.items.reduce((sum, item) => sum + item.quantity * item.unitPriceCents, 0), 33510);
     } else {
       assert.deepEqual(story.content, []);
     }

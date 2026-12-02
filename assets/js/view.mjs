@@ -5,11 +5,52 @@ export function el(tag, className, text) {
   return node;
 }
 
+function renderReceipt(block) {
+  const receipt = el("section", "receipt");
+  receipt.lang = "de-CH";
+  const header = el("header", "receipt-header");
+  header.append(el("p", "receipt-merchant", block.merchant), el("h2", "", "Kaufbeleg"));
+  const details = el("dl", "receipt-details");
+  details.append(el("dt", "", "Kaufdatum"), el("dd", "", block.purchasedAt),
+    el("dt", "", "Bestellnummer"), el("dd", "", block.orderNumber));
+
+  const table = el("table", "receipt-items");
+  table.setAttribute("aria-label", "Gekaufte Artikel");
+  const headings = table.createTHead().insertRow();
+  for (const label of ["Artikel", "Menge", "Einzelpreis", "Betrag"]) {
+    const heading = el("th", "", label);
+    heading.scope = "col";
+    headings.append(heading);
+  }
+
+  const francs = new Intl.NumberFormat("de-CH", { style: "currency", currency: "CHF" });
+  const formatPrice = cents => francs.format(cents / 100);
+  const body = table.createTBody();
+  let totalCents = 0;
+  for (const item of block.items) {
+    const row = body.insertRow();
+    const name = el("th", "", item.name);
+    name.scope = "row";
+    const lineCents = item.quantity * item.unitPriceCents;
+    totalCents += lineCents;
+    const unitPrice = formatPrice(item.unitPriceCents) + (item.unit === "kg" ? "/kg" : "");
+    row.append(name, el("td", "receipt-quantity", `${item.quantity} ${item.unit}`),
+      el("td", "receipt-unit-price", unitPrice), el("td", "receipt-amount", formatPrice(lineCents)));
+  }
+
+  const total = el("p", "receipt-total");
+  total.append(el("span", "", "Total inkl. MwSt."), el("strong", "", formatPrice(totalCents)));
+  receipt.append(header, details, table, total, el("p", "receipt-payment", "Bezahlt mit TWINT"),
+    el("footer", "receipt-note", "Spielbeleg · Enigmatik"));
+  return receipt;
+}
+
 export function renderBlocks(blocks = []) {
   const fragment = document.createDocumentFragment();
   for (const block of blocks) {
     let node;
     switch (block.type) {
+      case "receipt": node = renderReceipt(block); break;
       case "text": node = el("p", "", block.text); break;
       case "code":
         node = el("pre");
@@ -43,16 +84,17 @@ export function renderBlocks(blocks = []) {
       }
       case "chat": {
         node = el("figure", "chat-evidence");
-        node.setAttribute("aria-label", `Conversation WhatsApp entre ${block.owner} et ${block.contact.toLocaleLowerCase("fr")}`);
+        node.lang = "de-CH";
+        node.setAttribute("aria-label", `WhatsApp-Chat auf dem Handy von ${block.owner}`);
         const chat = el("div", "whatsapp-chat");
         const header = el("div", "chat-header");
         const avatar = el("span", "chat-avatar", block.contact.charAt(0));
         avatar.setAttribute("aria-hidden", "true");
         const contact = el("div", "chat-contact");
-        contact.append(el("p", "chat-contact-name", block.contact), el("p", "chat-app", `WhatsApp · Téléphone de ${block.owner}`));
+        contact.append(el("p", "chat-contact-name", block.contact), el("p", "chat-app", `WhatsApp · Handy von ${block.owner}`));
         header.append(avatar, contact);
         const messages = el("ol", "chat-messages");
-        messages.setAttribute("aria-label", "Messages dans l’ordre chronologique");
+        messages.setAttribute("aria-label", "Nachrichten in zeitlicher Reihenfolge");
         for (const message of block.messages) {
           const bubble = el("li", `chat-message${message.sender === block.owner ? " chat-message-outgoing" : ""}`);
           const time = el("time", "chat-time", message.time);
@@ -60,8 +102,8 @@ export function renderBlocks(blocks = []) {
           bubble.append(el("p", "chat-sender", message.sender), el("p", "chat-text", message.text), time);
           messages.append(bubble);
         }
-        chat.append(header, messages, el("p", "chat-excerpt-end", "Fin de l’extrait"));
-        node.append(chat, el("figcaption", "", `Extrait de la conversation · Les messages de ${block.owner} apparaissent en vert.`));
+        chat.append(header, messages, el("p", "chat-excerpt-end", "Ende des Auszugs"));
+        node.append(chat, el("figcaption", "", `Chatauszug · Die Nachrichten von ${block.owner} sind grün.`));
         break;
       }
       case "table": {

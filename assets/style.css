@@ -62,7 +62,24 @@ th { background: #eff1e9; font-weight: 600; }
 .site-footer > :first-child { font-family: Georgia, serif; font-style: italic; font-size: .95rem; }
 .story-page { max-width: 920px; }
 .story-content { padding: 32px; }
-.story-content:has(> .mail-reader:only-child) { padding: 0; }
+.story-content:has(> :is(.mail-reader, .receipt):only-child) { padding: 0; }
+.receipt { padding: clamp(16px, 5vw, 48px); background: white; color: #202020; border-radius: inherit; font-variant-numeric: tabular-nums; }
+.receipt-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; padding-bottom: 14px; border-bottom: 2px solid currentColor; }
+.receipt-merchant { font-size: 1.8rem; font-weight: 750; letter-spacing: -.05em; line-height: 1.2; }
+.receipt-details { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 20px 0 24px; font-size: .9rem; }
+.receipt-details dt, .receipt-payment, .receipt-note { color: #555; }
+.receipt-details dd { margin: 0; }
+.receipt-items { font-size: .9rem; }
+.receipt-items th, .receipt-items td { padding: 10px 6px; background: transparent; border-color: #ddd; }
+.receipt-items th:first-child { padding-left: 0; }
+.receipt-items th:last-child, .receipt-items td:last-child { padding-right: 0; }
+.receipt-items thead th { border-color: #888; }
+.receipt-items tbody th { font-weight: 400; }
+.receipt-items tbody tr:last-child > * { border-bottom: 0; }
+.receipt-items tr > :not(:first-child) { text-align: right; white-space: nowrap; }
+.receipt-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; padding-top: 12px; border-top: 2px solid currentColor; font-weight: 650; }
+.receipt-payment { margin-top: 4px; font-size: .85rem; }
+.receipt-note { margin-top: 30px; font-size: .75rem; }
 .mail-reader { overflow: hidden; overflow-wrap: anywhere; border-radius: 5px; background: white; color: #203343; }
 .mail-folder { display: flex; align-items: center; gap: 10px; padding: 12px clamp(16px, 4vw, 36px); background: #24435a; color: white; font-size: .95rem; font-weight: 600; }
 .mail-folder span { font-size: 1.3rem; line-height: 1; }
@@ -148,6 +165,13 @@ summary { cursor: pointer; font-size: .88rem; font-weight: 600; padding-block: 6
   .qr-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
+  .receipt-items thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .receipt-items, .receipt-items tbody { display: block; }
+  .receipt-items tbody tr { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 6px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ddd; }
+  .receipt-items tbody th, .receipt-items td { padding: 0; border: 0; }
+  .receipt-items tbody th { grid-column: 1 / -1; font-weight: 600; }
+  .receipt-items td.receipt-quantity, .receipt-items td.receipt-unit-price { text-align: left; font-size: .8rem; color: #555; }
+  .receipt-unit-price::before { content: "× "; }
   .site-header { min-height: 82px; padding-block: 20px; }
   .header-note { max-width: 140px; text-align: right; font-size: .65rem; }
   .brand { font-size: 1.35rem; }

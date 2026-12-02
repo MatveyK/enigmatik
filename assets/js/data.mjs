@@ -33,22 +33,36 @@ export const stories = [
     content: [
       { type: "text", text: "Extrait d’une conversation WhatsApp entre Justine et son copain, retrouvé sur le téléphone de Justine." },
       {
-        type: "chat", contact: "Son copain", owner: "Justine",
+        type: "chat", contact: "Ihr Freund", owner: "Justine",
         messages: [
-          { sender: "Justine", time: "21:14", text: "J’ai récupéré ton pull tout à l’heure. Il sentait un parfum que je connais très bien." },
-          { sender: "Son copain", time: "21:14", text: "Quel parfum ?" },
-          { sender: "Justine", time: "21:15", text: "Celui de ma meilleure copine. Je le reconnaîtrais entre mille." },
-          { sender: "Son copain", time: "21:16", text: "On s’est croisés aujourd’hui, c’est tout." },
-          { sender: "Justine", time: "21:16", text: "Juste croisés ? Son parfum est resté sur ton pull. Tu me trompes avec elle ?" },
-          { sender: "Son copain", time: "21:17", text: "Non, Justine. Ce n’est pas ce que tu crois. Laisse-moi t’expliquer." },
-          { sender: "Justine", time: "21:18", text: "C’est ma meilleure copine… Je vous faisais confiance à tous les deux." },
-          { sender: "Son copain", time: "21:19", text: "On peut se voir pour en parler ?" },
-          { sender: "Justine", time: "21:20", text: "Pas ce soir. J’ai besoin de réfléchir." },
+          { sender: "Justine", time: "21:14", text: "Ich hab vorhin deinen Pulli abgeholt. Der roch nach einem Parfum, das ich sehr gut kenne." },
+          { sender: "Ihr Freund", time: "21:14", text: "Welches Parfum?" },
+          { sender: "Justine", time: "21:15", text: "Das von meiner besten Freundin. Das würd ich überall wiedererkennen." },
+          { sender: "Ihr Freund", time: "21:16", text: "Wir sind uns heute nur kurz über den Weg gelaufen. Das war alles." },
+          { sender: "Justine", time: "21:16", text: "Nur kurz? Dein Pulli riecht immer noch nach ihrem Parfum. Betrügst du mich mit ihr?" },
+          { sender: "Ihr Freund", time: "21:17", text: "Nein, Justine. Es ist nicht so, wie du denkst. Lass mich das erklären." },
+          { sender: "Justine", time: "21:18", text: "Sie ist meine beste Freundin … Ich hab euch beiden vertraut." },
+          { sender: "Ihr Freund", time: "21:19", text: "Können wir uns treffen und drüber reden?" },
+          { sender: "Justine", time: "21:20", text: "Heute Abend nicht. Ich muss erst mal nachdenken." },
         ],
       },
     ],
   },
   { id: "article-revelateur", title: "L'article révélateur", passwords: ["TEST"], content: [] },
   { id: "declaration", title: "Une déclaration", passwords: ["TEST"], content: [] },
-  { id: "liste-achats", title: "Liste d'achats", passwords: ["TEST"], content: [] },
+  {
+    id: "liste-achats", title: "Liste d'achats", passwords: ["TEST"],
+    content: [
+      {
+        type: "receipt", merchant: "galaxus.ch", purchasedAt: "24.11.2026, 18:42 Uhr", orderNumber: "261124-0642",
+        items: [
+          { name: "Seil", quantity: 1, unit: "Stk.", unitPriceCents: 1490 },
+          { name: "Chloroform", quantity: 1, unit: "Stk.", unitPriceCents: 2450 },
+          { name: "Pizza Margherita, tiefgekühlt", quantity: 2, unit: "Stk.", unitPriceCents: 540 },
+          { name: "Fingerring aus Edelstahl", quantity: 1, unit: "Stk.", unitPriceCents: 3990 },
+          { name: "Pouletfleisch, tiefgekühlt", quantity: 25, unit: "kg", unitPriceCents: 980 },
+        ],
+      },
+    ],
+  },
 ];
