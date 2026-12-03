@@ -49,7 +49,15 @@ export const stories = [
       },
     ],
   },
-  { id: "article-revelateur", title: "L'article révélateur", titleDe: "Der aufschlussreiche Artikel", passwords: ["ananas", "c", "b", "1111"], content: [] },
+  {
+    id: "article-revelateur", title: "L'article révélateur", titleDe: "Der aufschlussreiche Artikel", passwords: ["ananas", "c", "b", "1111"],
+    content: [
+      {
+        type: "image", src: "assets/images/article-revelateur.png",
+        alt: "Une du Courrier National : « Kosm-ethik pas si éthique ? ». L’encadré « Une disparition qui inquiète » relate la disparition de Justine Reichenbach après la publication de ses résultats sur la crème Cicatri-Plus.",
+      },
+    ],
+  },
   { id: "declaration", title: "Une déclaration", titleDe: "Eine Aussage", passwords: ["cle", "b", "a", "c", "15"], content: [] },
   {
     id: "liste-achats", title: "Liste d'achats", titleDe: "Einkaufsliste", passwords: ["cache", "b", "50"],

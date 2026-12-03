@@ -45,6 +45,11 @@ test("the evidence cards reveal their respective content", () => {
       assert.equal(voice.type, "audio");
       assert.equal(voice.presentation, "voice-message");
       assert.ok(statSync(new URL(`../${voice.src}`, import.meta.url)).size > 0);
+    } else if (story.id === "article-revelateur") {
+      const [article] = story.content;
+      assert.equal(article.type, "image");
+      assert.match(article.alt, /Une disparition qui inquiète/);
+      assert.ok(statSync(new URL(`../${article.src}`, import.meta.url)).size > 0);
     } else if (story.id === "liste-achats") {
       const [receipt] = story.content;
       assert.equal(receipt.type, "receipt");
