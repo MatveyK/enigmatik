@@ -1,7 +1,7 @@
 // Keep these identifiers stable once the physical cards have been printed.
 export const stories = [
   {
-    id: "mail-suspicieux", title: "Un mail suspicieux", titleDe: "Eine verdächtige E-Mail", passwords: ["1435", "b", "c"],
+    id: "mail-suspicieux", title: "Un mail suspicieux", titleDe: "Eine verdächtige E-Mail", passwords: ["1435", "b", "c", "134"],
     content: [
       {
         type: "email",
@@ -21,7 +21,7 @@ export const stories = [
     ],
   },
   {
-    id: "message-audio", title: "Un message vocal", titleDe: "Eine Sprachnachricht", passwords: ["clavier", "b", "a"],
+    id: "message-audio", title: "Un message vocal", titleDe: "Eine Sprachnachricht", passwords: ["clavier", "b", "a", "Met-Lys-Val-Pro"],
     content: [
       { type: "audio", presentation: "voice-message", title: "Message vocal reçu", src: "assets/audio/message-vocal-recu.m4a" },
     ],
@@ -30,7 +30,7 @@ export const stories = [
     id: "conversation-justine",
     title: "Une conversation incriminante ?",
     titleDe: "Ein belastender Chat?",
-    passwords: ["Justine12", "b", "c"],
+    passwords: ["Justine12", "b", "c", "8888"],
     content: [
       { type: "text", text: "Extrait d’une conversation WhatsApp entre Justine et son copain, retrouvé sur le téléphone de Justine." },
       {
@@ -49,10 +49,10 @@ export const stories = [
       },
     ],
   },
-  { id: "article-revelateur", title: "L'article révélateur", titleDe: "Der aufschlussreiche Artikel", passwords: ["ananas", "c", "b"], content: [] },
-  { id: "declaration", title: "Une déclaration", titleDe: "Eine Aussage", passwords: ["cle", "b", "a", "c"], content: [] },
+  { id: "article-revelateur", title: "L'article révélateur", titleDe: "Der aufschlussreiche Artikel", passwords: ["ananas", "c", "b", "1111"], content: [] },
+  { id: "declaration", title: "Une déclaration", titleDe: "Eine Aussage", passwords: ["cle", "b", "a", "c", "15"], content: [] },
   {
-    id: "liste-achats", title: "Liste d'achats", titleDe: "Einkaufsliste", passwords: ["cache", "b"],
+    id: "liste-achats", title: "Liste d'achats", titleDe: "Einkaufsliste", passwords: ["cache", "b", "50"],
     content: [
       {
         type: "receipt", merchant: "galaxus.ch", purchasedAt: "24.11.2026, 18:42 Uhr", orderNumber: "261124-0642",
